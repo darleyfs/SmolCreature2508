@@ -20,5 +20,6 @@ public:
 	void Start() {
 		Events::Introduction(player, rival);
 		Events::WakeUp(player.GetName());
+		Events::TouchGrass(player.GetName());
 	}
 };

@@ -67,6 +67,8 @@ public:
 				// Set our success variable true
 				result = true;
 
+				UI::ShowDialogueBox(name + " added " + creature.GetName() + " to their team!");
+
 				// Stop looking for open spots
 				// to avoid data duplication
 				break;
