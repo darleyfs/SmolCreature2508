@@ -21,5 +21,6 @@ public:
 		Events::Introduction(player, rival);
 		Events::WakeUp(player.GetName());
 		Events::TouchGrass(player.GetName());
+		Events::SmolCreatureLab(player, rival);
 	}
 };
