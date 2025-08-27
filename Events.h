@@ -103,44 +103,52 @@ public:
         std::string input = "";
         int choice = 0;
 
-        SmolCreature fireLizard;
-        SmolCreature waterBoi;
-        SmolCreature grassFrog;
+        Move scratch("Scratch", Type::NORMAL, 40, 35, 0.4f);
+        Move tackle("Tackle", Type::NORMAL, 40, 35, 0.4f);
 
+
+        SmolCreature fireLizard("Fire Lizard", 5, 52, 43, 50, 39, 39, Type::FIRE, Type::NONE);
+        SmolCreature waterBoi("Water Boi", 5, 48, 65, 50, 44, 44, Type::WATER, Type::NONE);
+        SmolCreature grassFrog("Grass Frog", 5, 49, 49, 65, 45, 45, Type::POISON, Type::GRASS);
+
+
+        std::vector<std::string> menuOptions = {
+            fireLizard.GetName(),
+            waterBoi.GetName(),
+            grassFrog.GetName()
+        };
 
         do {
-            std::vector<std::string> menuOptions = {
-                fireLizard.GetName(), waterBoi.GetName(), grassFrog.GetName()
-            };
-
-            choice = UI::GetUserChoiceFromMenu("What would you like to do today?", "Choice", menuOptions);
+            choice = UI::GetUserChoiceFromMenu("Pick a Smol Creature", "Choice", menuOptions);
 
             switch (choice) {
             case 1:
                 _player.AddCreatureToTeam(fireLizard);
+                fireLizard.LearnMove(scratch);
+
                 _rival.AddCreatureToTeam(waterBoi);
+                waterBoi.LearnMove(scratch);
 
                 break;
             case 2:
                 _player.AddCreatureToTeam(waterBoi);
+                waterBoi.LearnMove(scratch);
+
                 _rival.AddCreatureToTeam(grassFrog);
+                grassFrog.LearnMove(tackle);
 
                 break;
             case 3:
                 _player.AddCreatureToTeam(grassFrog);
+                grassFrog.LearnMove(tackle);
                 _rival.AddCreatureToTeam(fireLizard);
+                fireLizard.LearnMove(scratch);
 
                 break;
             default:
                 UI::ShowDialogueBox("Invalid menu selection, please try again!");
                 break;
             }
-        } while (choice != 1);
-
-        UI::ShowDialogueBox("OAK: WHAT THE F-..... Are you crazy?!");
-        UI::ShowDialogueBox("OAK: You could STEP ON A BUG!");
-        UI::ShowDialogueBox("Prof Oak looks visibly nauseous at the idea of bugs?");
-        UI::ShowDialogueBox("Kind of odd for an entomologist.......");
-        UI::ShowDialogueBox("OAK: Gross. Disgusting. We need to talk about this back at my lab...");
+        } while (choice < 1 || choice > menuOptions.size());
     }
 };
