@@ -19,6 +19,6 @@ public:
 
 	void Start() {
 		Events::Introduction(player, rival);
-		Events::WakeUp(playerName);
+		Events::WakeUp(player.GetName());
 	}
 };
