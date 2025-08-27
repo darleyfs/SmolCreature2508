@@ -124,4 +124,20 @@ public:
 
 		return creature;
 	}
+
+	SmolCreature GetFirstCreatureWithHealth() {
+		SmolCreature creature = SmolCreature();
+
+		for (int i = 0; i < team.size(); i++) {
+			if (team[i].GetCurrentHP() > 0) {
+				creature = team[i];
+
+				UI::ShowDialogueBox(name + " calls " + creature.GetName() + "!");
+
+				break;
+			}
+		}
+
+		return creature;
+	}
 };

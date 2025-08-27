@@ -116,4 +116,16 @@ public:
 		// Return the result
 		return result;
 	}
+
+	Move GetMoveAtPosition(int _position) {
+		return moves[_position];
+	}
+
+	void TakeDamage(int _damage) {
+		currentHp -= _damage;
+
+		if (currentHp == 0) {
+			UI::ShowDialogueBox(name + " has fainted!");
+		}
+	}
 };

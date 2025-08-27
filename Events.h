@@ -38,6 +38,7 @@ public:
             std::vector<std::string> menuOptions = {
                 "Go back to sleep",
                 "Play video games",
+                // TODO: Get Potion from Computer
                 "Go back outside, and maybe touch grass"
             };
 
@@ -150,5 +151,9 @@ public:
                 break;
             }
         } while (choice < 1 || choice > menuOptions.size());
+    }
+
+    void RivalBattle(Trainer& _player, Trainer& _rival) {
+
     }
 };
