@@ -41,7 +41,7 @@ public:
                 "Go back outside, and maybe touch grass"
             };
 
-            UI::GetUserChoiceFromMenu("What would you like to do today?", "Choice", menuOptions);
+            choice = UI::GetUserChoiceFromMenu("What would you like to do today?", "Choice", menuOptions);
 
             switch (choice) {
             case 1:
