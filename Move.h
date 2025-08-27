@@ -28,6 +28,18 @@ public:
 		accuracy = _accuracy;
 	}
 
+	std::string GetName() {
+		return name;
+	}
+
+	int GetPower() {
+		return power;
+	}
+	
+	int GetPp() {
+		return pp;
+	}
+
 	Type GetType() {
 		return type;
 	}
