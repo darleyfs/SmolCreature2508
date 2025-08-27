@@ -1,10 +1,10 @@
 // SmolCreatures.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
 
-#include "Events.h"
+#include "Game.h"
 
 int main()
 {
-    std::string playerName = Events::Introduction();
-    Events::WakeUp(playerName);
+	Game game;
+	game.Start();
 }

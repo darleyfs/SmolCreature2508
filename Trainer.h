@@ -1,5 +1,6 @@
 #pragma once
 #include "SmolCreature.h"
+#include "UI.h"
 #include <vector>
 
 class Trainer {
@@ -35,6 +36,12 @@ public:
 		return team[position];
 	}
 
+	void SetName(std::string _name) {
+		if (_name != "") {
+			name = _name;
+		}
+	}
+
 	// Add a creature of the existing team
 	bool AddCreatureToTeam(SmolCreature creature) {
 		// Initiazing a bool to determine success
@@ -60,6 +67,8 @@ public:
 
 				// Set our success variable true
 				result = true;
+
+				UI::ShowDialogueBox(name + " added " + creature.GetName() + " to their team!");
 
 				// Stop looking for open spots
 				// to avoid data duplication
@@ -108,6 +117,22 @@ public:
 		for (int i = 0; i < team.size(); i++) {
 			if (team[i].GetName() == name) {
 				creature = team[i];
+
+				break;
+			}
+		}
+
+		return creature;
+	}
+
+	SmolCreature GetFirstCreatureWithHealth() {
+		SmolCreature creature = SmolCreature();
+
+		for (int i = 0; i < team.size(); i++) {
+			if (team[i].GetCurrentHP() > 0) {
+				creature = team[i];
+
+				UI::ShowDialogueBox(name + " calls " + creature.GetName() + "!");
 
 				break;
 			}

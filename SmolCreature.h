@@ -1,5 +1,6 @@
 #pragma once
 #include "Move.h"
+#include "UI.h"
 #include <vector>
 
 class SmolCreature {
@@ -29,6 +30,22 @@ public:
 	}
 
 	SmolCreature(std::string _name, int _level, int _attack, int _defense, int _special,
+		int _maxHp, int _currentHp, Type _type1, Type _type2) {
+
+		name = _name;
+		level = _level;
+		attack = _attack;
+		defense = _defense;
+		special = _special;
+		maxHp = _maxHp;
+		currentHp = _currentHp;
+		type1 = _type1;
+		type2 = _type2;
+		moves = std::vector<Move>(4);
+	}
+
+
+	SmolCreature(std::string _name, int _level, int _attack, int _defense, int _special,
 		int _maxHp, int _currentHp, Type _type1, Type _type2, std::vector<Move> _moves) {
 
 		name = _name;
@@ -49,6 +66,22 @@ public:
 
 	Type GetType1() {
 		return type1;
+	}
+
+	int GetLevel() {
+		return level;
+	}
+
+	int GetAttack() {
+		return attack;
+	}
+
+	int GetDefense() {
+		return defense;
+	}
+
+	int GetCurrentHP() {
+		return currentHp;
 	}
 
 	// Attempt to teach a Creature a new move
@@ -73,6 +106,8 @@ public:
 				// Set result variable
 				result = true;
 
+				UI::ShowDialogueBox(name + " learned " + move.GetName() + "!");
+
 				// Stop looking
 				break;
 			}
@@ -80,5 +115,17 @@ public:
 
 		// Return the result
 		return result;
+	}
+
+	Move GetMoveAtPosition(int _position) {
+		return moves[_position];
+	}
+
+	void TakeDamage(int _damage) {
+		currentHp -= _damage;
+
+		if (currentHp == 0) {
+			UI::ShowDialogueBox(name + " has fainted!");
+		}
 	}
 };
