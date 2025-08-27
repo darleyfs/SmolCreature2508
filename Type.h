@@ -1,0 +1,20 @@
+#pragma once
+
+enum Type {
+	NONE,
+	FIRE,
+	WATER,
+	GRASS,
+	ROCK,
+	GROUND,
+	PSYCHIC,
+	GHOST,
+	FIGHTING,
+	DRAGON,
+	ELECTRIC,
+	POISON,
+	FLYING,
+	BUG,
+	NORMAL,
+	ICE
+};
