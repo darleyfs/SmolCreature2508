@@ -68,6 +68,22 @@ public:
 		return type1;
 	}
 
+	int GetLevel() {
+		return level;
+	}
+
+	int GetAttack() {
+		return attack;
+	}
+
+	int GetDefense() {
+		return defense;
+	}
+
+	int GetCurrentHP() {
+		return currentHp;
+	}
+
 	// Attempt to teach a Creature a new move
 	// depending on whether there is an available
 	// slot
