@@ -1,5 +1,6 @@
 #pragma once
 #include "SmolCreature.h"
+#include "UI.h"
 #include <vector>
 
 class Trainer {
