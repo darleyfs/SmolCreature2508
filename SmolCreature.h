@@ -1,5 +1,6 @@
 #pragma once
 #include "Move.h"
+#include "UI.h"
 #include <vector>
 
 class SmolCreature {
@@ -27,6 +28,22 @@ public:
 		type2 = Type::NONE;
 		moves = std::vector<Move>(4);
 	}
+
+	SmolCreature(std::string _name, int _level, int _attack, int _defense, int _special,
+		int _maxHp, int _currentHp, Type _type1, Type _type2) {
+
+		name = _name;
+		level = _level;
+		attack = _attack;
+		defense = _defense;
+		special = _special;
+		maxHp = _maxHp;
+		currentHp = _currentHp;
+		type1 = _type1;
+		type2 = _type2;
+		moves = std::vector<Move>(4);
+	}
+
 
 	SmolCreature(std::string _name, int _level, int _attack, int _defense, int _special,
 		int _maxHp, int _currentHp, Type _type1, Type _type2, std::vector<Move> _moves) {
@@ -72,6 +89,8 @@ public:
 
 				// Set result variable
 				result = true;
+
+				UI::ShowDialogueBox(name + " learned " + move.GetName() + "!");
 
 				// Stop looking
 				break;
