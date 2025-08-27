@@ -4,12 +4,14 @@
 class Events {
 public:
 
-	static std::string Introduction() {
+	static void Introduction(Trainer& player, Trainer& rival) {
         UI::ShowDialogueBox("Welcome to the Amazing World of Smol Creatures!!");
 
         UI::ShowDialogueBox("Smol Creatures aren't just friends, we also use\n  them to fight with strangers!");
 
         std::string playerName = UI::PromptUser("What's your name?", "Name");
+        player.SetName(playerName);
+
 
         UI::ShowDialogueBox("Welcome, " + playerName + "!");
 
@@ -19,10 +21,10 @@ public:
         std::string rivalName = UI::PromptUser("The name of your bully...", "Rival name");
 
         UI::ShowDialogueBox("Yea. F&*% " + rivalName + ".\n  All my homies hate " + rivalName + "!");
+        rival.SetName(rivalName);
+
 
         UI::ShowDialogueBox("Your Smol Creatures journey is about to begin!!");
-
-        return playerName;
 	}
 
 	static void WakeUp(std::string playerName) {

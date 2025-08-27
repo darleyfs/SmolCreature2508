@@ -35,6 +35,12 @@ public:
 		return team[position];
 	}
 
+	void SetName(std::string _name) {
+		if (_name != "") {
+			name = _name;
+		}
+	}
+
 	// Add a creature of the existing team
 	bool AddCreatureToTeam(SmolCreature creature) {
 		// Initiazing a bool to determine success
